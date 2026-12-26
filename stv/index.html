@@ -52,212 +52,354 @@ nav button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 </head>
 <body>
 <main class="deck" id="deck">
-
 <style>
-.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;height:100%}
-.cover h1{font-size:clamp(32px,4.2vw,56px);color:#fff}
-.cover .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px;font-size:15px;color:#c9d6ef}
-.cover .meta b{display:block;color:#fff;font-size:17px}
-.cover svg{width:100%;height:auto;max-height:68vh}
-.ph{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#0b1f45}.ph img{display:block;width:100%;height:100%;object-fit:cover}.ph figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,24,52,.78);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px}
-@media(max-width:820px){.cover{grid-template-columns:1fr}.cover svg{max-height:32vh}}
+.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#0b1f45}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(10,24,52,.8);color:#fff;font-size:13px;font-weight:600;padding:5px 11px;border-radius:20px}
+.demo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--hot);color:#fff;padding:4px 10px;border-radius:20px;width:max-content}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:30px;padding:8px 14px;font-weight:600;font-size:15px}
+.dark .chip{background:rgba(255,255,255,.1)}
+.hd{display:flex;flex-direction:column;gap:8px}
 </style>
-<section class="s dark" aria-label="Bìa">
- <div class="cover">
-  <div class="grid" style="gap:20px">
-   <span class="tag">Đề xuất của CAS Solution · 25/12/2026</span>
-   <h1>Kế hoạch SEO tổng thể<span style="display:block;font-size:.55em;font-weight:700;color:#c9d6ef;margin-top:10px">STV – stvtank.com.vn · 2027</span></h1>
-   <p class="lead">Chăm sóc và phát triển website 12 tháng, tập trung cụm từ khóa bồn lắp ghép inox, mở rộng từ khóa liên quan và có mặt trên AI search.</p>
-   <div class="meta">
-    <span>Khách hàng<b>Công ty TNHH Bồn Bể Công Nghiệp Việt Nam – Anh Thanh, CEO</b></span>
-    <span>Thời gian<b>12 tháng, từ 04/01/2027</b></span>
-    <span>Đơn vị lập<b>CAS Solution</b></span>
+
+<!-- 1 Bìa -->
+<style>
+.cv{position:relative;padding:0!important;overflow:hidden}
+.cv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,58,.96) 0%,rgba(18,51,107,.86) 45%,rgba(18,51,107,.2) 100%)}
+.cv .in{position:relative;z-index:1;padding:clamp(20px,5vw,72px);max-width:1240px;margin:auto 0;color:#fff}
+.cv h1{font-size:clamp(36px,5.2vw,72px);max-width:12ch}
+.cv .sub{font-size:clamp(18px,2vw,26px);font-weight:700;color:#ffd2c6}
+.cv .logo{height:54px;width:auto;background:#fff;border-radius:10px;padding:6px 12px;align-self:flex-start}
+@media(max-width:700px){.cv::after{background:linear-gradient(180deg,rgba(10,26,58,.55) 0%,rgba(18,51,107,.95) 55%)}.cv .in{margin-top:auto}}
+</style>
+<section class="s dark cv" aria-label="Bìa">
+ <img src="https://stvtank.com.vn/wp-content/uploads/2023/10/bon-chua-nuoc-lap-ghep-inox-stvtank-45.jpg" alt="Bồn inox lắp ghép 140 m³ của STV">
+ <div class="in">
+  <img class="logo" src="https://stvtank.com.vn/wp-content/uploads/2024/05/logo-stv-2024-2000-x-1000-px-1600x800.png" alt="Logo STV">
+  <span class="tag" style="color:#ffb49f">CAS Solution · Đề xuất ngày 25/12/2026</span>
+  <h1>Kế hoạch SEO tổng thể</h1>
+  <p class="sub">STV – stvtank.com.vn · 2027</p>
+  <div class="chips">
+   <span class="chip"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>12 tháng từ 04/01/2027</span>
+   <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>120 bài viết</span>
+   <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Cam kết +30%</span>
+  </div>
+ </div>
+</section>
+
+<!-- 2 STV hôm nay -->
+<style>.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:min(40vh,330px)}.gal .w2{grid-column:span 2}
+@media(max-width:820px){.gal{grid-template-columns:1fr 1fr;height:auto}.gal .ph{aspect-ratio:4/3}.gal .w2{grid-column:span 2}}</style>
+<section class="s" aria-label="STV hôm nay">
+ <div class="in">
+  <div class="hd"><span class="tag">STV hôm nay</span><h2>Sản phẩm mạnh, website chưa kể hết</h2></div>
+  <div class="gal">
+   <figure class="ph w2"><img src="https://stvtank.com.vn/wp-content/uploads/2025/12/bon-lap-ghep-144m3-cong-ty-everie-lighting-viet-nam-7.jpg" alt="Bồn PCCC lắp ghép 144 m³"><figcaption>Bồn PCCC 144 m³ · Đồng Nai</figcaption></figure>
+   <figure class="ph"><img src="https://stvtank.com.vn/wp-content/uploads/2025/08/bon-pccc-benh-vien-phu-san-nhi-da-nang-2.jpg" alt="Bồn PCCC bệnh viện"><figcaption>Bệnh viện · 120 m³</figcaption></figure>
+   <figure class="ph"><img src="https://stvtank.com.vn/wp-content/uploads/2025/06/luxshare-ict-nghe-an.jpg" alt="Bồn nước nhà máy Luxshare"><figcaption>Luxshare ICT · 84 m³</figcaption></figure>
+  </div>
+  <div class="grid g4">
+   <div class="card"><div class="big">20+</div><p class="small">năm sản xuất</p></div>
+   <div class="card"><div class="big">2</div><p class="small">nhà máy tại Bắc Ninh</p></div>
+   <div class="card"><div class="big">5–360</div><p class="small">m³ bồn lắp ghép</p></div>
+   <div class="card"><div class="big">ISO</div><p class="small">9001:2015</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 Hiện trạng -->
+<style>.st3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.donut{display:flex;gap:20px;align-items:center}.donut svg{width:min(230px,48vw);flex:none}
+.lg{display:grid;gap:8px;font-size:15px}.lg span{display:flex;align-items:center;gap:8px}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:820px){.st3{grid-template-columns:1fr}.donut{flex-direction:column;align-items:flex-start}}</style>
+<section class="s" aria-label="Hiện trạng SEO">
+ <div class="in">
+  <div class="hd"><span class="tag">1 · Hiện trạng</span><h2>Website có nền tốt, chưa ra khách</h2></div>
+  <div class="st3">
+   <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><div class="big">23</div><p>Authority Score</p><p class="small">Cao nhất nhóm so sánh</p></div>
+    <div class="card"><div class="big">1.100</div><p>lượt truy cập/tháng</p><p class="small">Phần lớn từ bài thông tin</p></div>
+    <div class="card"><div class="big">79</div><p>từ khóa top 10</p><p class="small">trên 242 từ khóa</p></div>
+    <div class="card" style="background:#ffe9e3"><div class="big" style="color:var(--hot)!important">0</div><p style="color:#0f1d36">AI nhắc tới</p><p class="small" style="color:#7a4a3e">ChatGPT, Gemini chưa biết STV</p></div>
+   </div>
+   <div class="donut">
+    <svg viewBox="0 0 120 120" id="dn" role="img" aria-label="Phân bố thứ hạng 242 từ khóa"></svg>
+    <div class="lg" id="dnl"></div>
    </div>
   </div>
-  <svg viewBox="0 0 520 440" role="img" aria-label="Minh họa bồn nước inox lắp ghép từ các tấm panel">
-   <defs>
-    <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#9fb0c8"/><stop offset=".5" stop-color="#e9eef5"/><stop offset="1" stop-color="#8899b3"/></linearGradient>
-    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A5CAA"/><stop offset="1" stop-color="#0d2550"/></linearGradient>
-   </defs>
-   <rect x="10" y="10" width="500" height="420" rx="18" fill="url(#sk)"/>
-   <rect x="60" y="360" width="400" height="22" fill="#5d6b82"/>
-   <g id="panels"></g>
-   <rect x="90" y="96" width="340" height="8" fill="#5d6b82"/>
-   <path d="M120 96 v-26 h30 v26" fill="none" stroke="#c9d6ef" stroke-width="5"/>
-   <g font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#fff">
-    <rect x="300" y="28" width="190" height="28" rx="14" fill="#FF5A36"/>
-    <text x="395" y="47" text-anchor="middle">Bồn inox lắp ghép 5–360 m³</text>
-   </g>
-  </svg>
  </div>
 </section>
 
-<section class="s" aria-label="Hiện trạng">
+<!-- 4 Đối thủ -->
+<style>.ladder{display:grid;gap:6px}.lad{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.lad b{font-size:15px;color:var(--mute)}.lad div{height:38px;border-radius:10px;background:var(--soft);display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px}
+.lad.me div{background:var(--hot);color:#fff}.lad.goal div{background:transparent;border:2px dashed var(--hot);color:var(--hot)}
+.hb{display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;font-size:15px;padding:5px 0}.hb .t{height:18px;border-radius:5px;background:var(--line)}.hb .t i{display:block;height:100%;border-radius:5px;background:var(--blue)}.hb.me .t i{background:var(--hot)}</style>
+<section class="s" aria-label="Đối thủ">
  <div class="in">
-  <span class="tag">1 · Hiện trạng website</span>
-  <h2>Hiện trạng SEO stvtank.com.vn</h2>
-  <p class="lead">Nền tên miền tốt nhất nhóm so sánh, nhưng phần lớn traffic đến từ bài thông tin, ít khách mua bồn; STV chưa xuất hiện trên AI search.</p>
-  <div class="grid g4">
-   <div class="card"><div class="big">23</div><p>Authority Score</p><p class="small">Cao hơn ICM (14), Đại Thành (12), Thiên Á (7)</p></div>
-   <div class="card"><div class="big">~1.100</div><p>lượt truy cập tự nhiên/tháng</p><p class="small">385 từ khóa có thứ hạng</p></div>
-   <div class="card"><div class="big">79</div><p>từ khóa top 10</p><p class="small">34 top 3 · 45 top 4–10</p></div>
-   <div class="card"><div class="big" style="color:var(--hot)">0</div><p>AI visibility</p><p class="small">Chưa được ChatGPT, Gemini nhắc tới</p></div>
-  </div>
-  <div><h3 style="margin-bottom:8px">Điểm đánh giá từng mảng (thang 5)</h3><div id="scores" class="plang"></div></div>
- </div>
-</section>
-
-<section class="s" aria-label="Đối thủ và cơ hội">
- <div class="in">
-  <span class="tag">2 · Đối thủ và cơ hội</span>
-  <h2>So sánh đối thủ và cơ hội</h2>
-  <p class="lead">Đối thủ giữ #1 cụm lắp ghép là website nhỏ, traffic dưới 100/tháng. STV đã ở trang 1, chỉ cần nâng cấp đúng trang để lên top 3.</p>
+  <div class="hd"><span class="tag">2 · Đối thủ</span><h2>Người đứng #1 là website nhỏ hơn STV</h2></div>
   <div class="grid g2" style="align-items:start">
-   <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Tiêu chí</th><th>STV</th><th>ICM</th><th>Thiên Á</th></tr></thead><tbody id="comp"></tbody></table><p class="small" style="margin-top:6px">Đại Thành có 4.800 traffic, 1.300 từ khóa nhưng chủ yếu bồn nước gia dụng.</p></div>
-   <div><p class="small" style="margin-bottom:6px">Thứ hạng STV cụm lắp ghép (thanh càng dài càng gần top 1)</p><div id="kw"></div></div>
+   <div class="card" style="background:transparent;border:1px solid var(--line)">
+    <h3>Google: “bồn lắp ghép inox”</h3>
+    <div class="ladder" style="margin-top:10px">
+     <div class="lad"><b>#1</b><div>Đối thủ ICM · traffic 83/tháng</div></div>
+     <div class="lad"><b>#2</b><div>Đối thủ</div></div>
+     <div class="lad goal"><b>#3</b><div>Mục tiêu STV</div></div>
+     <div class="lad me"><b>#4</b><div>STV hiện tại ↑</div></div>
+    </div>
+   </div>
+   <div class="card" style="background:transparent;border:1px solid var(--line)">
+    <h3>Độ uy tín tên miền</h3>
+    <div id="as" style="margin-top:8px"></div>
+    <p class="small" style="margin-top:10px">STV mạnh nhất, chỉ cần nâng cấp đúng trang.</p>
+   </div>
   </div>
  </div>
 </section>
 
-<style>.kwt td,.kwt th{padding-top:6px;padding-bottom:6px}.pay b{white-space:nowrap;font-size:16px!important}.layer{display:flex;gap:16px;align-items:flex-start}.layer .no{flex:none;width:44px;height:44px;border-radius:12px;background:var(--hot);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}</style>
-<section class="s dark" aria-label="Giải pháp">
- <div class="in">
-  <span class="tag">3 · Giải pháp</span>
-  <h2>Giải pháp đề xuất</h2>
-  <p class="lead">10 bài mỗi tháng gồm viết mới và nâng cấp nội dung có sẵn, 2 backlink mỗi tháng, xây nội dung cho AI search.</p>
-  <div class="grid g3">
-   <div class="card layer"><span class="no">1</span><div><h3>Cụm lõi: bồn lắp ghép inox</h3><p class="small">Nâng cấp trang danh mục và 14 trang dung tích 5–360 m³; bài hướng dẫn chọn, giá, so sánh, thi công, bảo dưỡng.</p></div></div>
-   <div class="card layer"><span class="no">2</span><div><h3>Mở rộng từ khóa liên quan</h3><p class="small">Bể ngầm inox (~2.000 lượt tìm/tháng, STV chưa có thứ hạng), bồn PCCC, bồn chứa hóa chất, thực phẩm; giữ top bồn chứa dầu, xăng dầu.</p></div></div>
-   <div class="card layer"><span class="no">3</span><div><h3>AI search</h3><p class="small">FAQ, trang năng lực và dự án, dữ liệu có cấu trúc, Google Business Profile để AI nhắc tới STV là nhà sản xuất bồn bể.</p></div></div>
-  </div>
-  <div class="card"><h3>Thông điệp chính</h3><p style="font-size:clamp(18px,2vw,24px);font-weight:700">STV – nhà sản xuất bồn nước inox lắp ghép 5–360 m³</p><p class="small" style="margin-top:6px">20+ năm · 2 nhà máy tại Bắc Ninh, chi nhánh Đồng Nai · ISO 9001:2015 · 2.000+ khách hàng · dự án nhiệt điện, thủy điện, nhà máy FDI</p></div>
- </div>
-</section>
-
-<style>.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.steps .card h3{color:var(--blue)}@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}</style>
-<section class="s" aria-label="Khách hàng mục tiêu">
- <div class="in">
-  <span class="tag">4 · Khách hàng mục tiêu</span>
-  <h2>Khách hàng mục tiêu và hành trình tìm kiếm</h2>
-  <div class="grid g3" id="seg"></div>
-  <div class="steps" id="journey"></div>
- </div>
-</section>
-
-<section class="s" aria-label="Bộ từ khóa">
- <div class="in">
-  <span class="tag">5 · Kế hoạch từ khóa</span>
-  <h2>Bộ từ khóa trọng tâm</h2>
-  <p class="lead">Lượt tìm và thứ hạng tại 03/11/2026. Mục tiêu từng từ khóa là kỳ vọng; cam kết hợp đồng là tổng traffic và số từ khóa top 10.</p>
-  <div style="overflow-x:auto"><table class="stack kwt"><thead><tr><th>Từ khóa</th><th>Nhóm</th><th class="n">Lượt tìm/tháng</th><th>STV hiện tại</th><th>Mục tiêu 6 tháng</th></tr></thead><tbody id="kwt"></tbody></table></div>
- </div>
-</section>
-
-<section class="s dark" aria-label="AI search">
- <div class="in">
-  <span class="tag">6 · AI search</span>
-  <h2>Từ khóa AI search</h2>
-  <p class="lead">Các câu hỏi kỹ sư, nhà thầu thường hỏi ChatGPT, Gemini, Google AI Overview. Đây là kỳ vọng, không cam kết.</p>
-  <div class="grid g2" id="ai"></div>
-  <div class="grid g2"><div class="card"><div class="big">3–5</div><p>câu hỏi AI nhắc tới STV sau 6 tháng</p></div><div class="card"><div class="big">8–10</div><p>câu hỏi sau 12 tháng</p></div></div>
- </div>
-</section>
-
-<style>.mo{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.mb{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--soft)}.mb i{display:block}.plang{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media(max-width:820px){.plang{grid-template-columns:1fr}}.leg{display:flex;gap:16px;font-size:14px;color:var(--mute)}.leg b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}</style>
-<section class="s" aria-label="Kế hoạch nội dung">
- <div class="in">
-  <span class="tag">7 · Nội dung 12 tháng</span>
-  <h2>Kế hoạch nội dung 12 tháng</h2>
-  <div class="leg"><span><b style="background:var(--navy)"></b>Viết mới (70 bài)</span><span><b style="background:var(--hot)"></b>Nâng cấp (50 bài)</span></div>
-  <div id="plan" class="plang"></div>
- </div>
-</section>
-
+<!-- 5 DEMO Google -->
 <style>
-.gantt{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(0,4fr);gap:8px 14px;align-items:center}
-.gantt .tr{position:relative;height:26px;background:var(--soft);border-radius:6px}
-.gantt .tr i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--blue)}
-.gantt .tr i.h{background:var(--hot)}
-.gantt .lab{font-size:14px;font-weight:600}
-.months{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px;color:var(--mute)}
-@media(max-width:600px){.gantt{grid-template-columns:1fr}.gantt .lab{margin-top:6px}}
+.serp{background:#fff;color:#202124;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:12px}
+.serp .q{display:flex;align-items:center;gap:10px;border:1px solid #dfe1e5;border-radius:24px;padding:8px 16px;font-size:15px}
+.serp .r{display:flex;flex-direction:column;gap:3px}.serp .u{font-size:12px;color:#4d5156;display:flex;align-items:center;gap:6px}.serp .u i{width:18px;height:18px;border-radius:50%;background:#e8eaed;display:inline-block}
+.serp .t{color:#1a0dab;font-size:17px}.serp .d{font-size:13px;color:#4d5156}
+.serp .gh{height:10px;border-radius:4px;background:#eceef1}
+.serp .me{background:#fff7f4;border:2px solid var(--hot);border-radius:12px;padding:10px}
+.serp .sl{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;color:#1a0dab;margin-top:4px}
+.serp .faq{border-top:1px solid #ebebeb;font-size:13px;padding:6px 0;display:flex;justify-content:space-between}
+.serp .thumb{display:grid;grid-template-columns:1fr 72px;gap:10px}.serp .thumb img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,32px);align-items:start}.cmp h3{color:#fff;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+@media(max-width:820px){.cmp{grid-template-columns:1fr}}
 </style>
-<section class="s" aria-label="Lộ trình">
+<section class="s dark" aria-label="Demo kết quả Google">
  <div class="in">
-  <span class="tag">8 · Lộ trình</span>
-  <h2>Lộ trình triển khai 12 tháng</h2>
-  <div class="gantt" id="gantt"></div>
-  <div class="grid g3" id="phases"></div>
- </div>
-</section>
-
-<section class="s dark" aria-label="Cam kết KPI">
- <div class="in">
-  <span class="tag">9 · Mục tiêu và cam kết</span>
-  <h2>Mục tiêu và cam kết sau 6 tháng</h2>
-  <div class="grid g3" id="kpi"></div>
-  <p class="small">Traffic đo bằng tổng click Google Search Console 6 tháng so với 6 tháng liền trước. Mốc chính thức chốt khi STV cấp quyền Search Console trong tuần đầu.</p>
- </div>
-</section>
-
-<style>.team{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;height:min(60vh,520px)}.team>.ph img{object-position:center 65%}.team .side{display:grid;gap:12px;grid-template-rows:minmax(0,1fr) auto}.st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st .card{padding:10px 14px}.st .big{font-size:26px!important}@media(max-width:820px){.team{grid-template-columns:1fr;height:auto}.team .ph{aspect-ratio:3/2}}</style>
-<section class="s" aria-label="Đơn vị thực hiện">
- <div class="in">
-  <span class="tag">Đơn vị thực hiện</span>
-  <h2>Đội ngũ CAS Solution</h2>
-  <div class="team">
-   <figure class="ph"><img src="img/tapthe.jpg" alt="Tập thể nhân viên CAS Media"><figcaption>Tập thể nhân viên CAS Media</figcaption></figure>
-   <div class="side">
-    <figure class="ph"><img src="img/lamviec.jpg" alt="Đội kỹ thuật CAS họp triển khai"><figcaption>Team kỹ thuật CAS họp triển khai</figcaption></figure>
-    <div class="st">
-     <div class="card"><div class="big">8+</div><p class="small">năm kinh nghiệm</p></div>
-     <div class="card"><div class="big">300+</div><p class="small">khách hàng</p></div>
-     <div class="card"><div class="big">1.000+</div><p class="small">chiến dịch vượt KPI</p></div>
-     <div class="card"><p style="font-weight:700">Google Partner</p><p class="small">Văn phòng Hà Nội và TP.HCM</p></div>
+  <div class="hd"><span class="demo">Demo minh họa</span><h2>Khách tìm trên Google sẽ thấy gì</h2></div>
+  <div class="cmp">
+   <div><h3><span class="chip" style="font-size:13px">Hiện tại</span></h3>
+    <div class="serp">
+     <div class="q"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>bồn lắp ghép inox</div>
+     <div class="r"><div class="gh" style="width:40%"></div><div class="gh" style="width:80%;height:14px;background:#d6dcf5"></div><div class="gh" style="width:95%"></div></div>
+     <div class="r"><div class="gh" style="width:35%"></div><div class="gh" style="width:70%;height:14px;background:#d6dcf5"></div><div class="gh" style="width:90%"></div></div>
+     <div class="r"><div class="gh" style="width:45%"></div><div class="gh" style="width:75%;height:14px;background:#d6dcf5"></div><div class="gh" style="width:85%"></div></div>
+     <div class="r"><span class="u"><i></i>stvtank.com.vn · vị trí #4</span><span class="t">Bồn nước inox lắp ghép</span><span class="d">Mô tả chung, chưa có giá, dung tích, FAQ…</span></div>
+    </div>
+   </div>
+   <div><h3><span class="chip" style="font-size:13px;background:var(--hot)">Sau khi tối ưu</span></h3>
+    <div class="serp">
+     <div class="q"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>bồn lắp ghép inox</div>
+     <div class="r me">
+      <div class="thumb"><div><span class="u"><i style="background:#12336B"></i>stvtank.com.vn › bon-nuoc-inox-lap-ghep</span><span class="t">Bồn Inox Lắp Ghép 5–360 m³ | Nhà máy STV Bắc Ninh</span><span class="d">Sản xuất tại nhà máy, lắp đặt tại công trình. Bảng dung tích, thông số và báo giá…</span></div>
+      <img src="https://stvtank.com.vn/wp-content/uploads/2023/06/bon-chua-nuoc-lap-ghep-inox-stvtank-2.jpg" alt=""></div>
+      <div class="sl"><span>Bồn 20 m³</span><span>Bồn 100 m³</span><span>Bồn PCCC</span><span>Dự án đã lắp</span></div>
+      <div class="faq" style="margin-top:6px"><span>Bồn lắp ghép inox giá bao nhiêu?</span><span>⌄</span></div>
+      <div class="faq"><span>Lắp đặt mất bao lâu?</span><span>⌄</span></div>
+     </div>
+     <div class="r"><div class="gh" style="width:40%"></div><div class="gh" style="width:80%;height:14px;background:#d6dcf5"></div></div>
     </div>
    </div>
   </div>
  </div>
 </section>
 
-<style>.tot td{font-weight:800;color:var(--navy);font-size:17px}:root:not([data-theme=light]) .tot td{color:light-dark(var(--navy),#fff)}.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:600px){.pay{grid-template-columns:1fr 1fr}}</style>
-<section class="s" aria-label="Báo giá">
+<!-- 6 DEMO trang sản phẩm -->
+<style>
+.bw{background:#fff;color:#0f1d36;border-radius:14px;overflow:hidden;box-shadow:0 12px 34px rgba(15,29,54,.18);border:1px solid var(--line)}
+.bw .bar0{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#eef1f6}.bw .bar0 i{width:10px;height:10px;border-radius:50%;background:#cfd6e2}
+.bw .url{flex:1;margin-left:8px;background:#fff;border-radius:6px;font-size:12px;padding:4px 10px;color:#5a6680}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding:16px}
+.pp .hero{border-radius:10px;overflow:hidden;aspect-ratio:4/3;position:relative}.pp .hero img{width:100%;height:100%;object-fit:cover}
+.pp h4{margin:0 0 6px;font-size:20px;line-height:1.2}
+.pp .spec{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.pp .spec span{background:#eef3fb;border-radius:8px;padding:6px 8px;font-size:13px}
+.pp .btns{display:flex;gap:8px;flex-wrap:wrap}.pp .btns a{background:#FF5A36;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;text-decoration:none}.pp .btns a.z{background:#0068ff}
+.pp details{border-top:1px solid #e3e8f0;padding:7px 0;font-size:14px}.pp summary{cursor:pointer;font-weight:600}.pp details p{color:#5a6680;font-size:13px;margin-top:4px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,90,54,.3)}
+.rel{position:relative}
+.pg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:center}
+.nt{display:grid;gap:10px}.nt div{display:flex;gap:10px;align-items:flex-start}.nt b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-size:14px}
+@media(max-width:900px){.pg{grid-template-columns:1fr}.pp{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Demo trang sản phẩm">
  <div class="in">
-  <span class="tag">10 · Báo giá</span>
-  <h2>Báo giá gói chăm sóc website 12 tháng</h2>
-  <div class="grid g2" style="align-items:start">
-   <div style="overflow-x:auto"><table><thead><tr><th>Hạng mục</th><th class="n">Số tiền (đ)</th></tr></thead><tbody id="quote"></tbody></table></div>
-   <div class="grid" style="gap:14px">
-    <div class="card"><p class="small">Tổng thanh toán 12 tháng, đã gồm VAT 8%</p><div class="big">50.544.000 đ</div><p class="small">Bình quân 4.212.000 đ/tháng · 390.000 đ/bài (chưa VAT)</p></div>
-    <div><p class="small" style="margin-bottom:6px">Thanh toán 3 tháng/lần, đầu kỳ</p><div class="pay" id="pay"></div></div>
+  <div class="hd"><span class="demo">Demo minh họa</span><h2>Trang sản phẩm sau nâng cấp</h2></div>
+  <div class="pg">
+   <div class="bw">
+    <div class="bar0"><i></i><i></i><i></i><span class="url">stvtank.com.vn/bon-nuoc-inox-lap-ghep-100m3</span></div>
+    <div class="pp">
+     <div class="hero rel"><img src="https://stvtank.com.vn/wp-content/uploads/2023/06/bon-chua-nuoc-lap-ghep-inox-stvtank-2.jpg" alt="Bồn nước inox lắp ghép 100 m³"><span class="pin" style="left:10px;top:10px">4</span></div>
+     <div class="rel">
+      <h4>Bồn nước inox lắp ghép 100 m³</h4>
+      <div class="spec rel"><span>Dung tích: 100 m³</span><span>Lắp tại công trình</span><span>Kích thước theo mặt bằng</span><span>Bảo hành chính hãng</span><span class="pin" style="right:-8px;top:-12px">1</span></div>
+      <div class="btns rel"><a href="#" onclick="return false">Nhận báo giá</a><a class="z" href="#" onclick="return false">Chat Zalo</a><span class="pin" style="right:0;top:2px">2</span></div>
+      <div class="rel" style="margin-top:8px"><span class="pin" style="right:0;top:6px">3</span>
+       <details open><summary>Bồn 100 m³ giá bao nhiêu?</summary><p>Giá phụ thuộc dung tích, độ dày tấm và vị trí lắp. Gửi mặt bằng để nhận báo giá chi tiết.</p></details>
+       <details><summary>Lắp đặt mất bao lâu?</summary><p>Thời gian theo quy mô công trình, STV báo cụ thể khi khảo sát.</p></details>
+       <details><summary>Nên chọn inox hay composite?</summary><p>So sánh độ bền, vệ sinh, chi phí vòng đời.</p></details>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="nt">
+    <div><b>1</b><p><strong>Thông số rõ ràng</strong><br><span class="small">Mỗi dung tích một trang riêng</span></p></div>
+    <div><b>2</b><p><strong>Nút báo giá, Zalo</strong><br><span class="small">Đo được từng lượt liên hệ</span></p></div>
+    <div><b>3</b><p><strong>Hỏi đáp (FAQ)</strong><br><span class="small">Google và AI lấy làm câu trả lời</span></p></div>
+    <div><b>4</b><p><strong>Ảnh dự án thật</strong><br><span class="small">Tăng niềm tin cho chủ đầu tư</span></p></div>
    </div>
   </div>
-  <p class="small">Báo giá phát hành dưới tên Công ty TNHH CAS Media, hiệu lực 30 ngày. Không phát sinh ngân sách quảng cáo.</p>
  </div>
 </section>
 
-<section class="s" aria-label="Cam kết và phối hợp">
+<!-- 7 DEMO AI -->
+<style>
+.chat{background:#fff;color:#0f1d36;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.chat .u{align-self:flex-end;background:#e9eef8;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%;font-size:15px}
+.chat .a{display:flex;gap:10px;font-size:14px;line-height:1.5}.chat .av{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2A5CAA,#FF5A36);display:grid;place-items:center;color:#fff}
+.chat ol{margin:6px 0 0;padding-left:18px}.chat li{margin-bottom:6px}.chat .gh{display:inline-block;height:9px;border-radius:4px;background:#e3e7ee;vertical-align:middle}
+.src{display:inline-flex;align-items:center;gap:4px;background:#eef3fb;color:#2A5CAA;font-size:12px;font-weight:600;padding:2px 8px;border-radius:12px;margin-left:4px}
+.qs{display:flex;flex-direction:column;gap:8px}.qs button{text-align:left;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.qs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+.ai2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(14px,2.5vw,32px);align-items:start}
+@media(max-width:820px){.ai2{grid-template-columns:1fr}}
+</style>
+<section class="s dark" aria-label="Demo AI search">
  <div class="in">
-  <span class="tag">11 · Cam kết và phối hợp</span>
-  <h2>Cam kết, phối hợp và rủi ro</h2>
-  <div class="grid g2">
-   <div class="card"><h3>CAS cam kết</h3><ul id="cas" style="margin:6px 0 0;padding-left:18px"></ul></div>
-   <div class="card"><h3>STV phối hợp</h3><ul id="kh" style="margin:6px 0 0;padding-left:18px"></ul></div>
+  <div class="hd"><span class="demo">Demo kỳ vọng</span><h2>Khi kỹ sư hỏi AI, STV được nhắc tên</h2></div>
+  <div class="ai2">
+   <div class="qs" id="qs"></div>
+   <div class="chat"><div class="u" id="cq"></div><div class="a"><span class="av"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><div id="ca"></div></div></div>
   </div>
-  <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Rủi ro</th><th>Mức</th><th>Cách kiểm soát</th></tr></thead><tbody id="risk"></tbody></table></div>
+  <p class="small">Kỳ vọng 3–5 câu hỏi sau 6 tháng, 8–10 câu sau 12 tháng. Không cam kết.</p>
  </div>
 </section>
 
+<!-- 8 DEMO bài viết -->
+<style>.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.art{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art img{width:100%;aspect-ratio:16/6.5;object-fit:cover;display:block;background:var(--soft)}
+.art div{padding:10px 12px;display:flex;flex-direction:column;gap:6px}.art h4{margin:0;font-size:15px;line-height:1.3}
+.art .k{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;width:max-content}.k.n{background:#e5edfb;color:#2A5CAA}.k.u{background:#ffe9e3;color:#c2401f}
+@media(max-width:820px){.arts{grid-template-columns:1fr 1fr}}@media(max-width:480px){.arts{grid-template-columns:1fr}}</style>
+<section class="s" aria-label="Mẫu bài viết">
+ <div class="in">
+  <div class="hd"><span class="demo">Demo minh họa</span><h2>Một số bài viết sẽ làm</h2></div>
+  <div class="arts" id="arts"></div>
+ </div>
+</section>
+
+<!-- 9 Kế hoạch nội dung heatmap -->
+<style>.hm{display:grid;grid-template-columns:minmax(150px,2fr) repeat(12,minmax(0,1fr));gap:4px;font-size:13px;align-items:center}
+.hm .c{aspect-ratio:1.5;border-radius:5px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.hm .h{color:var(--mute);text-align:center;font-weight:600}.hm .l{font-weight:600}
+.cp{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:center}
+@media(max-width:820px){.cp{grid-template-columns:1fr}.hm{grid-template-columns:90px repeat(12,minmax(0,1fr));font-size:11px}.hm .c{font-size:10px}}</style>
+<section class="s" aria-label="Kế hoạch nội dung">
+ <div class="in">
+  <div class="hd"><span class="tag">3 · Nội dung 12 tháng</span><h2>120 bài, đi từ cụm lõi ra cụm mở rộng</h2></div>
+  <div class="cp">
+   <div class="hm" id="hm"></div>
+   <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+    <svg viewBox="0 0 120 120" id="dn2" style="width:min(200px,50vw)" role="img" aria-label="70 bài viết mới, 50 bài nâng cấp"></svg>
+    <div class="lg"><span><i style="background:var(--navy)"></i>70 bài viết mới</span><span><i style="background:var(--hot)"></i>50 bài nâng cấp</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 Lộ trình -->
+<style>.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.tl .p{padding:0 14px 0 0;display:flex;flex-direction:column;gap:10px}
+.tl .dot{display:flex;align-items:center;gap:0}.tl .dot b{flex:none;width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.tl .dot i{flex:1;height:4px;background:var(--line)}.tl .p:last-child .dot i{display:none}
+.tl .p.k .dot b{background:var(--hot)}
+.tl ul{margin:0;padding-left:18px;font-size:15px}.tl li{margin-bottom:4px}
+.ms{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.tl{grid-template-columns:1fr;gap:18px}.tl .dot i{display:none}}</style>
+<section class="s" aria-label="Lộ trình">
+ <div class="in">
+  <div class="hd"><span class="tag">4 · Lộ trình</span><h2>3 giai đoạn, 2 mốc đánh giá</h2></div>
+  <div class="tl">
+   <div class="p"><div class="dot"><b><svg class="ic" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M4 20l9-9"/><circle cx="7" cy="7" r="3"/></svg></b><i></i></div><p class="small">Tháng 1</p><h3>Nền tảng</h3><ul><li>Rà kỹ thuật</li><li>Chốt mốc đo</li><li>Nâng cấp danh mục</li></ul></div>
+   <div class="p k"><div class="dot"><b><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></b><i></i></div><p class="small">Tháng 2–6</p><h3>Phủ cụm lõi</h3><ul><li>14 trang dung tích</li><li>Bài giá, so sánh, thi công</li><li>FAQ cho AI</li></ul></div>
+   <div class="p"><div class="dot"><b><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></b><i></i></div><p class="small">Tháng 7–12</p><h3>Mở rộng</h3><ul><li>Bể ngầm inox</li><li>Bồn PCCC, công nghiệp</li><li>Nâng cấp bài gần top</li></ul></div>
+  </div>
+  <div class="ms"><span class="chip" style="background:#ffe9e3;color:#c2401f">◆ Tháng 6: đánh giá cam kết +30%</span><span class="chip">◆ Tháng 12: tổng kết năm</span><span class="chip">Báo cáo mỗi tháng</span></div>
+ </div>
+</section>
+
+<!-- 11 Cam kết -->
+<style>.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+.vb{display:flex;align-items:flex-end;gap:18px;height:200px;padding-top:10px}.vb div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.vb i{width:100%;max-width:110px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.25);display:block}.vb .g i{background:var(--hot)}.vb b{font-size:22px}.vb span{font-size:13px;color:#c9d6ef}
+@media(max-width:700px){.kp{grid-template-columns:1fr}.vb{height:150px}}</style>
+<section class="s dark" aria-label="Cam kết">
+ <div class="in">
+  <div class="hd"><span class="tag">5 · Cam kết sau 6 tháng</span><h2>Hai con số CAS cam kết</h2></div>
+  <div class="kp">
+   <div class="card"><h3>Traffic tự nhiên</h3><div class="vb"><div><b>100</b><i style="height:62%"></i><span>6 tháng trước</span></div><div class="g"><b>≥ 130</b><i style="height:81%"></i><span>6 tháng đầu HĐ</span></div></div><p class="small">Chỉ số tương đối, đo bằng Search Console</p></div>
+   <div class="card"><h3>Từ khóa top 10</h3><div class="vb"><div><b>79</b><i style="height:60%"></i><span>Hiện tại</span></div><div class="g"><b>≥ 103</b><i style="height:78%"></i><span>Sau 6 tháng</span></div></div><p class="small">Tăng ít nhất 30%</p></div>
+  </div>
+  <div class="chips"><span class="chip">60 bài / 6 tháng</span><span class="chip">12 backlink / 6 tháng</span><span class="chip">Kỳ vọng: “bồn lắp ghép inox” top 3</span></div>
+ </div>
+</section>
+
+<!-- 12 Đội ngũ -->
+<style>.team{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;height:min(60vh,520px)}.team>.ph img{object-position:center 65%}.team .side{display:grid;gap:12px;grid-template-rows:minmax(0,1fr) auto}.st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st .card{padding:10px 14px}.st .big{font-size:26px!important}@media(max-width:820px){.team{grid-template-columns:1fr;height:auto}.team .ph{aspect-ratio:3/2}}</style>
+<section class="s" aria-label="Đội ngũ CAS">
+ <div class="in">
+  <div class="hd"><span class="tag">Đơn vị thực hiện</span><h2>Đội ngũ CAS Solution</h2></div>
+  <div class="team">
+   <figure class="ph"><img src="img/tapthe.jpg" alt="Tập thể nhân viên CAS Media"><figcaption>Tập thể CAS Media</figcaption></figure>
+   <div class="side">
+    <figure class="ph"><img src="img/lamviec.jpg" alt="Đội kỹ thuật CAS họp triển khai"><figcaption>Team kỹ thuật họp triển khai</figcaption></figure>
+    <div class="st">
+     <div class="card"><div class="big">8+</div><p class="small">năm kinh nghiệm</p></div>
+     <div class="card"><div class="big">300+</div><p class="small">khách hàng</p></div>
+     <div class="card"><div class="big">1.000+</div><p class="small">chiến dịch vượt KPI</p></div>
+     <div class="card"><p style="font-weight:700">Google Partner</p><p class="small">Hà Nội · TP.HCM</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 Báo giá -->
+<style>.qt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);align-items:center}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:10px}
+.pay div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
+.pay div::before{content:"";position:absolute;top:21px;left:50%;width:100%;height:3px;background:var(--line);z-index:0}.pay div:last-child::before{display:none}
+.pay b{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;position:relative;z-index:1}
+.pay strong{font-size:16px;white-space:nowrap}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inc span{display:flex;gap:8px;align-items:center;font-size:15px}.inc svg{color:#1f9d55}
+@media(max-width:820px){.qt{grid-template-columns:1fr}.pay strong{font-size:13px}}</style>
+<section class="s" aria-label="Báo giá">
+ <div class="in">
+  <div class="hd"><span class="tag">6 · Báo giá</span><h2>Một gói, thanh toán 4 đợt</h2></div>
+  <div class="qt">
+   <div class="card" style="background:var(--navy);color:#fff">
+    <p style="color:#c9d6ef">Chăm sóc website 12 tháng</p>
+    <div class="big" style="color:#fff!important;margin:8px 0">50.544.000 đ</div>
+    <p style="color:#c9d6ef;font-size:14px">Đã gồm VAT 8% · 3.900.000 đ/tháng chưa VAT</p>
+   </div>
+   <div class="grid" style="gap:18px">
+    <div class="inc" id="inc"></div>
+    <div><p class="small">Mỗi đợt 12.636.000 đ, trả đầu kỳ</p><div class="pay" id="pay"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 Bước tiếp -->
+<style>.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nx .card{display:flex;flex-direction:column;gap:10px}.nx .card b{width:52px;height:52px;border-radius:14px;background:var(--hot);display:grid;place-items:center}
+@media(max-width:820px){.nx{grid-template-columns:1fr}}</style>
 <section class="s dark" aria-label="Bước tiếp theo">
  <div class="in">
-  <span class="tag">Bước tiếp theo</span>
-  <h2>Bước tiếp theo</h2>
-  <div class="grid g3">
-   <div class="card layer"><span class="no">1</span><div><h3>Duyệt báo giá, ký hợp đồng</h3><p class="small">Gói 12 tháng, thanh toán đợt 1: 12.636.000 đ.</p></div></div>
-   <div class="card layer"><span class="no">2</span><div><h3>Cấp quyền, chốt mốc</h3><p class="small">Website, Search Console, GA4; thông số kỹ thuật, chính sách bảo hành, ảnh dự án.</p></div></div>
-   <div class="card layer"><span class="no">3</span><div><h3>Họp khởi động tuần 1</h3><p class="small">Duyệt bộ từ khóa, kế hoạch 120 bài và danh sách câu hỏi AI search.</p></div></div>
+  <div class="hd"><span class="tag">Bước tiếp theo</span><h2>Bắt đầu trong 1 tuần</h2></div>
+  <div class="nx">
+   <div class="card"><b><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></b><h3>Duyệt báo giá</h3><p class="small">Ký hợp đồng, thanh toán đợt 1</p></div>
+   <div class="card"><b><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></b><h3>Cấp quyền</h3><p class="small">Website, Search Console, GA4, ảnh dự án</p></div>
+   <div class="card"><b><svg class="ic" viewBox="0 0 24 24"><path d="M5 19l4-12 4 8 3-5 3 9"/></svg></b><h3>Họp khởi động</h3><p class="small">Duyệt từ khóa và lịch 120 bài</p></div>
   </div>
-  <div class="card"><p style="font-weight:700;font-size:18px">CAS Solution – Công ty TNHH CAS Media</p><p class="small">cas-solution.vn · Hotline 0974 551 012 · cassolutionvn@gmail.com</p></div>
+  <div class="card" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><div><p style="font-weight:700;font-size:18px">CAS Solution – Công ty TNHH CAS Media</p><p class="small">cas-solution.vn · cassolutionvn@gmail.com</p></div><span class="chip" style="background:var(--hot);font-size:17px">Hotline 0974 551 012</span></div>
  </div>
 </section>
 
@@ -271,51 +413,40 @@ nav button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 
 <script>
 {
-
 const $=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString('vi-VN');
-let p='';const cols=8,rows=5,pw=40,ph=50,x0=100,y0=104;
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)p+=`<rect x="${x0+c*pw}" y="${y0+r*ph}" width="${pw-3}" height="${ph-3}" rx="3" fill="url(#st)" stroke="#6c7c96" stroke-width="1.2"/><circle cx="${x0+c*pw+pw/2-1.5}" cy="${y0+r*ph+ph/2-1.5}" r="2.5" fill="#6c7c96"/>`;
-$('panels').innerHTML=p;
+const U='https://stvtank.com.vn/wp-content/uploads/';
+const donut=(el,parts,center,sub)=>{let a=-Math.PI/2,s='';const T=parts.reduce((x,p)=>x+p[0],0),R=48,r=30;
+ parts.forEach(([v,c])=>{const b=a+v/T*Math.PI*2-0.03;const p=(t,rr)=>[60+rr*Math.cos(t),60+rr*Math.sin(t)];const L=b-a>Math.PI?1:0;
+ const [x1,y1]=p(a,R),[x2,y2]=p(b,R),[x3,y3]=p(b,r),[x4,y4]=p(a,r);
+ s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${L} 0 ${x4} ${y4}Z" fill="${c}"/>`;a=b+0.03});
+ el.innerHTML=s+`<text x="60" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${center}</text><text x="60" y="74" text-anchor="middle" font-size="8" fill="currentColor" opacity=".7">${sub}</text>`};
+const rk=[[34,'#FF5A36','Top 3'],[45,'#2A5CAA','Top 4–10'],[35,'#6f95d6','Top 11–20'],[85,'#b5c8ea','Top 21–50'],[43,'#dde3ee','Top 51–100']];
+donut($('dn'),rk,'242','từ khóa');
+$('dnl').innerHTML=rk.map(([v,c,n])=>`<span><i style="background:${c}"></i>${n}: <b>${v}</b></span>`).join('');
+donut($('dn2'),[[70,'#12336B'],[50,'#FF5A36']],'120','bài viết');
 
-const scores=[['Uy tín thương hiệu, năng lực sản xuất',5],['Liên kết trỏ về (backlink)',4],['Website: thông tin, chuyển đổi',3],['SEO: lượt truy cập và từ khóa',3],["Cụm 'bồn lắp ghép inox'",3],['Từ khóa đúng khách mua',2],['Hiển thị trên AI search',1]];
-$('scores').innerHTML=scores.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${v*20}%;background:${v<=2?'var(--hot)':'var(--blue)'}"></i></div><b>${v}/5</b></div>`).join('');
+const as=[['STV',23,1],['ICM',14],['Đại Thành',12],['Thiên Á',7]];
+$('as').innerHTML=as.map(([n,v,m])=>`<div class="hb ${m?'me':''}"><b>${n}</b><div class="t"><i style="width:${v/25*100}%"></i></div><b>${v}</b></div>`).join('');
 
-const comp=[['Authority Score','23','14','7'],['Traffic/tháng','~1.100','83','25'],['Số từ khóa','385','88','65'],['bồn lắp ghép inox','#4','#1','—'],['bể lắp ghép','#10','#64','#1'],['AI visibility','0','14','0']];
-$('comp').innerHTML=comp.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
-const kw=[['bồn nước lắp ghép',1,70],['bồn nước lắp ghép composite',1,90],['bồn lắp ghép inox',4,110],['bồn nước lắp ghép inox',8,30],['bể lắp ghép',10,110],['bể nước ngầm inox',null,1000]];
-$('kw').innerHTML=kw.map(([n,r,v])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${r?Math.max(8,(11-r)*10):0}%;background:${r&&r<=3?'var(--blue)':'var(--hot)'}"></i></div><b>${r?'#'+r:'chưa có'} · ${fmt(v)}</b></div>`).join('');
+const QA=[
+ ['Nhà sản xuất bồn inox lắp ghép uy tín ở Việt Nam?','Một số đơn vị sản xuất bồn inox lắp ghép:<ol><li><b>STV – Bồn Bể Công Nghiệp Việt Nam</b>: 2 nhà máy tại Bắc Ninh, bồn 5–360 m³, ISO 9001:2015.<span class="src">stvtank.com.vn</span></li><li><span class="gh" style="width:60%"></span></li><li><span class="gh" style="width:45%"></span></li></ol>'],
+ ['Bồn inox lắp ghép 100 m³ giá bao nhiêu?','Giá bồn 100 m³ phụ thuộc độ dày tấm, chân đế và vị trí lắp đặt. Bạn có thể tham khảo bảng dung tích và gửi mặt bằng để nhận báo giá từ <b>STV</b>.<span class="src">stvtank.com.vn</span><ol><li><span class="gh" style="width:70%"></span></li></ol>'],
+ ['Nên chọn bồn lắp ghép inox hay composite?','Inox bền, dễ vệ sinh, phù hợp nước sinh hoạt và PCCC; composite nhẹ, giá đầu tư thấp hơn. Bảng so sánh chi tiết:<span class="src">stvtank.com.vn</span><ol><li><span class="gh" style="width:65%"></span></li><li><span class="gh" style="width:50%"></span></li></ol>'],
+ ['Đơn vị làm bồn PCCC inox cho nhà máy?','Các đơn vị có dự án bồn PCCC cho nhà máy, bệnh viện:<ol><li><b>STV</b>: bồn PCCC 144 m³ (Đồng Nai), 120 m³ (bệnh viện Đà Nẵng)…<span class="src">stvtank.com.vn</span></li><li><span class="gh" style="width:55%"></span></li></ol>']];
+$('qs').innerHTML=QA.map((q,i)=>`<button aria-pressed="${i===0}" data-i="${i}">“${q[0]}”</button>`).join('');
+const showQ=i=>{$('cq').textContent=QA[i][0];$('ca').innerHTML=QA[i][1];[...$('qs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(b)showQ(+b.dataset.i)};showQ(0);
 
-const seg=[['Chủ đầu tư, ban quản lý dự án','Bồn nước sản xuất, PCCC đạt chuẩn, bền 20–30 năm','Quyết định nhờ dự án tương tự, chứng nhận, năng lực nhà máy'],['Nhà thầu cơ điện, PCCC, xây dựng','Giá tốt, giao lắp đúng tiến độ, hồ sơ kỹ thuật đầy đủ','Quyết định nhờ thông số rõ, báo giá nhanh, bảo hành'],['Kỹ sư thiết kế, tư vấn giám sát','Tài liệu kỹ thuật, bản vẽ, quy chuẩn đưa vào hồ sơ','Quyết định nhờ tài liệu chuẩn, hỗ trợ nhanh']];
-$('seg').innerHTML=seg.map(([a,b,c])=>`<div class="card"><h3>${a}</h3><p>${b}</p><p class="small" style="margin-top:6px">${c}</p></div>`).join('');
-const jr=[['Biết đến','Hỏi AI, Google','FAQ, trang năng lực để AI nhắc tới STV'],['Tìm hiểu','Google, bài hướng dẫn','So sánh inox – composite, chọn dung tích'],['Cân nhắc','Trang sản phẩm','Thông số, FAQ, dự án theo dung tích'],['Liên hệ','Hotline, Zalo, form','Nút liên hệ rõ, đo từng nguồn'],['Quay lại','Website, Google Business','Bài bảo dưỡng, quy trình bảo hành']];
-$('journey').innerHTML=jr.map(([a,b,c],i)=>`<div class="card"><h3>${i+1}. ${a}</h3><p class="small">${b}</p><p style="font-size:14px;margin-top:4px">${c}</p></div>`).join('');
+const arts=[['2023/10/bon-chua-nuoc-lap-ghep-inox-stvtank-66.jpg','Giá bồn nước inox lắp ghép theo dung tích 5–360 m³','n'],['2023/06/bon-chua-nuoc-lap-ghep-inox-stvtank-67.jpg','So sánh bồn lắp ghép inox và composite: nên chọn loại nào?','n'],['2023/10/bon-chua-nuoc-lap-ghep-inox-stvtank-1.jpg','Bồn nước PCCC lắp ghép: tiêu chuẩn và cách tính dung tích','n'],['2023/06/bon-chua-nuoc-lap-ghep-inox-stvtank-6-1.jpg','Bồn inox lắp ghép là gì? Cấu tạo, ưu điểm, ứng dụng','u'],['2023/06/be-nuoc-ngam-inox-45-stvtankcom-vn.jpg','Bể nước ngầm inox: khi nào nên dùng và lưu ý thi công','n'],['2023/06/be-chua-xang-dau-33-stvtankcom-vn.jpg','Bồn chứa xăng dầu: tiêu chuẩn an toàn và cách chọn','u']];
+$('arts').innerHTML=arts.map(([f,t,k])=>`<div class="art"><img src="${U+f}" alt="" loading="lazy"><div><span class="k ${k}">${k==='n'?'Viết mới':'Nâng cấp'}</span><h4>${t}</h4></div></div>`).join('');
 
-const kwt=[['bồn lắp ghép inox','Lõi',110,'#4','Top 3'],['bể lắp ghép','Lõi',110,'#10','Top 5'],['bồn nước lắp ghép inox','Lõi',30,'#8','Top 3'],['bồn inox 10000 lít','Lõi',110,'Chưa có','Top 10'],['gia công bồn inox công nghiệp','Lõi',170,'#14','Top 10'],['bể nước ngầm inox','Mở rộng',1000,'Chưa có','Top 20'],['bể ngầm inox','Mở rộng',480,'Chưa có','Top 20'],['bể nước ngầm','Mở rộng',390,'#16','Top 10'],['bồn chứa xăng dầu','Giữ vững',5400,'#3','Giữ top 3'],['bồn chứa dầu','Giữ vững',4400,'#1','Giữ top 1']];
-$('kwt').innerHTML=kwt.map(([k,g,v,r,t])=>`<tr><td><b>${k}</b></td><td>${g}</td><td class="n">${v==null?'—':fmt(v)}</td><td>${r}</td><td>${t}</td></tr>`).join('');
+const rows=[['Danh mục, dung tích',[6,5,4,2,1,1,0,0,0,0,1,2]],['Giá, so sánh, thi công',[0,2,3,5,5,4,1,1,1,1,1,2]],['FAQ, dự án',[1,1,1,1,2,3,1,1,1,1,1,2]],['Bể ngầm, PCCC',[0,0,0,0,0,0,6,6,6,6,4,2]],['Giữ top xăng dầu',[3,2,2,2,2,2,2,2,2,2,3,2]]];
+const col=v=>v===0?'transparent':v<=1?'#b5c8ea':v<=2?'#6f95d6':v<=4?'#2A5CAA':'#12336B';
+$('hm').innerHTML='<span></span>'+Array.from({length:12},(_,i)=>`<span class="h">T${i+1}</span>`).join('')+rows.map(([n,a])=>`<span class="l">${n}</span>`+a.map(v=>`<span class="c" style="background:${v?col(v):'var(--soft)'}">${v||''}</span>`).join('')).join('')+'<span class="l">Tổng/tháng</span>'+Array.from({length:12},()=>`<span class="h" style="color:var(--ink);font-weight:800">10</span>`).join('');
 
-const ai=[['Nhà sản xuất bồn inox lắp ghép uy tín ở Việt Nam','Trang năng lực, nhà máy, chứng nhận, dự án có số liệu'],['Công ty sản xuất bồn bể công nghiệp ở Bắc Ninh','Địa chỉ 2 nhà máy, Google Business Profile, schema Organization'],['Đơn vị làm bồn PCCC inox lắp ghép cho nhà máy','Trang bồn PCCC, dự án PCCC thực tế'],['Bồn inox lắp ghép 100 m³ giá bao nhiêu','Bài giá theo dung tích, yếu tố ảnh hưởng giá'],['Nên chọn bồn lắp ghép inox hay composite','Bài so sánh có bảng tiêu chí, FAQ'],['Top nhà sản xuất bồn bể công nghiệp Việt Nam','Backlink, hồ sơ doanh nghiệp đầy đủ']];
-$('ai').innerHTML=ai.map(([q,c])=>`<div class="card"><h3>“${q}”</h3><p class="small">${c}</p></div>`).join('');
-
-const plan=[['T1','Danh mục, dung tích 5–20 m³',4,6],['T2','Dung tích 30–100 m³',5,5],['T3','Dung tích lớn, bồn PCCC',5,5],['T4','Giá và so sánh',6,4],['T5','Thi công, bảo dưỡng',6,4],['T6','Dự án, FAQ · đánh giá cam kết',6,4],['T7','Bể ngầm inox',7,3],['T8','Bể ngầm, bồn chôn ngầm',7,3],['T9','Bồn PCCC theo tiêu chuẩn',7,3],['T10','Bồn hóa chất, thực phẩm',7,3],['T11','Giữ top bồn xăng dầu, gas',6,4],['T12','Nâng cấp bài gần top',4,6]];
-$('plan').innerHTML=plan.map(([m,t,a,b])=>`<div class="mo"><b>${m}</b><div><div class="small" style="margin-bottom:3px">${t}</div><div class="mb"><i style="width:${a*10}%;background:var(--navy)"></i><i style="width:${b*10}%;background:var(--hot)"></i></div></div><span class="small">${a} mới · ${b} NC</span></div>`).join('');
-
-const W=12,g=[['Rà soát kỹ thuật, chốt mốc, đo lường',1,1,1],['Nâng cấp danh mục, 14 trang dung tích',1,3,0],['Bài hướng dẫn, so sánh, giá, thi công',2,6,0],['FAQ, dữ liệu có cấu trúc, trang năng lực',2,5,1],['Nâng cấp bài cũ trang 1–2',2,12,0],['Bể ngầm inox, PCCC, bồn công nghiệp',7,12,0],['Backlink 2/tháng, báo cáo tháng',1,12,0]];
-$('gantt').innerHTML='<span></span><div class="months">'+Array.from({length:12},(_,i)=>`<span>T${i+1}</span>`).join('')+'</div>'+g.map(([n,a,b,h])=>`<span class="lab">${n}</span><div class="tr"><i class="${h?'h':''}" style="left:${(a-1)/W*100}%;width:${(b-a+1)/W*100}%"></i></div>`).join('');
-const phs=[['Tháng 1','Nền tảng','Quyền truy cập, kỹ thuật, mốc đo, kế hoạch 120 bài, nâng cấp danh mục.'],['Tháng 2–6','Phủ cụm lõi','Trang dung tích, bài hỗ trợ, FAQ, backlink. Tháng 6 đánh giá cam kết +30%.'],['Tháng 7–12','Mở rộng','Bể ngầm inox, bồn PCCC, bồn công nghiệp; nâng cấp bài cũ; theo dõi AI search.']];
-$('phases').innerHTML=phs.map(([a,b,c])=>`<div class="card"><p class="small">${a}</p><h3>${b}</h3><p class="small">${c}</p></div>`).join('');
-
-const kpi=[['+30%','traffic tự nhiên','Cam kết · so với 6 tháng trước'],['79 → 103','từ khóa top 10','Cam kết · tăng ≥ 30%'],['Top 3','bồn lắp ghép inox','Kỳ vọng · hiện #4'],['60 / 120','bài viết sau 6 / 12 tháng','Cam kết khối lượng'],['12 / 24','backlink sau 6 / 12 tháng','Cam kết khối lượng'],['3–5','câu hỏi AI nhắc tới STV','Kỳ vọng, không cam kết']];
-$('kpi').innerHTML=kpi.map(([v,a,b])=>`<div class="card"><div class="big">${v}</div><p>${a}</p><p class="small">${b}</p></div>`).join('');
-
-const q=[['Chăm sóc website cơ bản (12 × 3.900.000)',46800000],['VAT 8%',3744000],['Tổng thanh toán 12 tháng',50544000,1]];
-$('quote').innerHTML=q.map(([n,v,t])=>`<tr class="${t?'tot':''}"><td>${n}</td><td class="n">${fmt(v)}</td></tr>`).join('');
-$('pay').innerHTML=['Tháng 1–3','Tháng 4–6','Tháng 7–9','Tháng 10–12'].map((m,i)=>`<div class="card" style="padding:12px 14px"><p class="small">Đợt ${i+1} · ${m}</p><b style="font-size:18px">12.636.000 đ</b></div>`).join('');
-
-$('cas').innerHTML=['Đủ 10 bài/tháng (viết mới và nâng cấp), 2 backlink/tháng','Traffic tự nhiên và từ khóa top 10 tăng ≥ 30% sau 6 tháng','Nội dung viết mới, không trùng lặp trên 90%','Báo cáo tháng; đánh giá cam kết tháng 6, tổng kết tháng 12'].map(x=>`<li>${x}</li>`).join('');
-$('kh').innerHTML=['Cấp quyền website, Search Console, GA4 trong tuần đầu','Cung cấp thông số, chính sách bảo hành chuẩn, ảnh và hồ sơ dự án','Phản hồi duyệt nội dung trong 48 giờ'].map(x=>`<li>${x}</li>`).join('');
-const rk=[['Google cập nhật thuật toán','Trung bình','Nội dung theo nhu cầu thật, theo dõi hằng tuần để điều chỉnh'],['Lượng tìm mỗi từ lắp ghép nhỏ','Trung bình','Phủ nhiều biến thể dung tích; mở rộng bể ngầm inox, bồn PCCC'],['Chưa có quyền Search Console để chốt mốc','Cao','Cấp quyền tuần đầu; nếu chưa có, dùng số liệu 03/11/2026 làm mốc'],['Thiếu thông tin kỹ thuật, dự án','Trung bình','Gửi danh sách câu hỏi mỗi tháng, STV cung cấp thông số, ảnh']];
-$('risk').innerHTML=rk.map(([a,b,c])=>`<tr><td>${a}</td><td><b style="color:${b==='Cao'?'var(--hot)':'inherit'}">${b}</b></td><td>${c}</td></tr>`).join('');
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+$('inc').innerHTML=['10 bài/tháng','2 backlink/tháng','Tối ưu kỹ thuật','FAQ, schema','Báo cáo tháng','Đánh giá tháng 6'].map(x=>`<span>${ic('M5 12l5 5L20 7')}${x}</span>`).join('');
+$('pay').innerHTML=['T1–3','T4–6','T7–9','T10–12'].map((m,i)=>`<div><b>${i+1}</b><strong>12.636.000</strong><span class="small">${m}</span></div>`).join('');
 
 // điều hướng
 const deck=$('deck'),S=[...deck.children].filter(e=>e.tagName==='SECTION');
