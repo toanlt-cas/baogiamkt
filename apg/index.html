@@ -13,20 +13,37 @@
 :root{--bg1:#3a4352;--bg2:#1a2230;--ui:rgba(255,255,255,.1);--uih:rgba(255,255,255,.2);--gold:#D9B45A}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%);color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(70% 55% at 50% 45%,rgba(255,236,200,.10),transparent 70%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(120% 90% at 50% 35%,#4a4f58 0%,#24282f 60%,#16191e 100%);color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px;flex:none}
 .title{font-weight:600;letter-spacing:.02em;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title small{opacity:.6;font-weight:400;margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 64px}
 .bookwrap{position:relative;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
-#book{width:100%;height:100%;filter:drop-shadow(0 26px 34px rgba(0,0,0,.45)) drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+#book{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 14px 18px rgba(0,0,0,.28))}
 .page{background:#fff;overflow:hidden}
 .page img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 /* spine shading on inner edges, like a bound book */
-.page.--left::after,.page.--right::after{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none}
-.page.--left::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.22),rgba(0,0,0,.06) 35%,transparent)}
-.page.--right::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.22),rgba(0,0,0,.06) 35%,transparent)}
-.stf__parent.--portrait .page::after{display:none}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none}
+/* paper curvature: deep gutter shadow, a soft highlight where the sheet lifts, slight fall-off at the outer edge */
+.page.--left::after{background:linear-gradient(to left,rgba(0,0,0,.34) 0%,rgba(0,0,0,.12) 2.5%,rgba(255,255,255,.10) 6%,rgba(255,255,255,0) 12%,rgba(0,0,0,0) 80%,rgba(0,0,0,.08) 100%)}
+.page.--right::after{background:linear-gradient(to right,rgba(0,0,0,.34) 0%,rgba(0,0,0,.12) 2.5%,rgba(255,255,255,.10) 6%,rgba(255,255,255,0) 12%,rgba(0,0,0,0) 80%,rgba(0,0,0,.08) 100%)}
+.stf__parent.--portrait .page.--right::after,.stf__parent.--portrait .page.--left::after{background:linear-gradient(to right,rgba(0,0,0,.30) 0%,rgba(0,0,0,.10) 3%,rgba(255,255,255,.10) 7%,rgba(255,255,255,0) 14%,rgba(0,0,0,0) 82%,rgba(0,0,0,.07) 100%)}
+.page[data-density=hard]::after{background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(0,0,0,.10))!important}
+/* stacked page edges + table shadow */
+.edge{position:absolute;top:2px;bottom:-6px;width:0;pointer-events:none;transition:width .5s,left .5s,right .5s;z-index:0;
+  background:repeating-linear-gradient(90deg,#f4f1ea 0 1px,#cfc9bd 1px 2px);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.edge.l{border-radius:3px 0 0 3px;background-color:#e8e3d8}
+.edge.r{border-radius:0 3px 3px 0;background-color:#e8e3d8}
+.edge.l::before,.edge.r::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:#12284B}
+.edge.l::before{left:-1px;border-radius:3px 0 0 3px}.edge.r::before{right:-1px;border-radius:0 3px 3px 0}
+.edge.b{top:auto;bottom:-7px;height:7px;width:auto;border-radius:0 0 3px 3px;
+  background:repeating-linear-gradient(180deg,#f4f1ea 0 1px,#cfc9bd 1px 2px);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.edge.b::before{display:none}
+.edge.b::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#12284B;border-radius:0 0 3px 3px}
+.bookwrap{transform-style:preserve-3d}
+.ground{position:absolute;left:0;right:0;bottom:-34px;height:56px;pointer-events:none;z-index:-1;transition:left .5s,right .5s;
+  background:radial-gradient(50% 50% at 50% 40%,rgba(0,0,0,.55),rgba(0,0,0,.25) 55%,transparent 75%);filter:blur(6px)}
+#book{position:relative;z-index:1}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--ui);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,opacity .2s}
 .nav:hover{background:var(--uih)}
 .nav:disabled{opacity:.25;cursor:default}
@@ -37,6 +54,9 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
 .bar button:hover{background:var(--uih)}
 .bar button:focus-visible,.nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .count{min-width:96px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+.rot{display:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.7;white-space:nowrap;align-items:center;gap:6px}
+.rot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+@media (max-width:760px) and (orientation:portrait){.rot{display:flex}}
 .hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.55;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.7}
 /* overlays */
@@ -56,6 +76,7 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
 .grid button:hover,.grid button:focus-visible{opacity:1}
 .grid img{width:100%;height:auto;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.4);outline:2px solid transparent;transition:outline-color .2s}
 .grid button:hover img,.grid button:focus-visible img{outline-color:var(--gold)}
+@media (max-height:500px){.top,.hint{display:none}.bar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.bar button{height:34px;min-width:34px}}
 @media (max-width:760px){
   .stage{padding:0 8px}
   .nav{display:none}
@@ -71,7 +92,8 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
 
 <main class="stage" id="stage">
   <button class="nav prev" id="prev" aria-label="Trang trước"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <div class="bookwrap" id="wrap"><div id="book"></div></div>
+  <div class="bookwrap" id="wrap"><div class="ground" id="ground"></div><div class="edge l" id="edgeL"></div><div class="edge r" id="edgeR"></div><div class="edge b" id="edgeB"></div><div id="book"></div></div>
+  <div class="rot"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 1 4-5M21 15a9 9 0 0 1-4 5"/></svg>Xoay ngang điện thoại để xem 2 trang</div>
   <button class="nav next" id="next" aria-label="Trang sau"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="loading" id="loading">Đang tải hồ sơ…</div>
   <div class="hint" id="hint">Kéo góc trang hoặc bấm mũi tên để lật</div>
@@ -121,7 +143,7 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
 
   function portrait(){return stage.clientWidth<760 || stage.clientWidth/stage.clientHeight<1.25}
   function fit(){
-    var sw=stage.clientWidth-(portrait()?16:128), sh=stage.clientHeight-24;
+    var sw=portrait()?stage.clientWidth*0.86:stage.clientWidth-128, sh=stage.clientHeight-(portrait()?40:60);
     var cols=portrait()?1:2;
     var pw=Math.min(sw/cols, sh/RATIO); pw=Math.floor(pw);
     return {w:pw,h:Math.floor(pw*RATIO)};
@@ -131,7 +153,7 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
   function build(start){
     var s=fit();
     wrap.style.width=(s.w*(portrait()?1:2))+'px'; wrap.style.height=s.h+'px';
-    if(pf){ try{pf.destroy();}catch(e){} book=document.createElement('div'); book.id='book'; wrap.innerHTML=''; wrap.appendChild(book);
+    if(pf){ try{pf.destroy();}catch(e){} var ob=document.getElementById('book'); if(ob) ob.remove(); book=document.createElement('div'); book.id='book'; wrap.appendChild(book);
       for(var i=1;i<=N;i++){var d=document.createElement('div');d.className='page';if(i===1||i===N)d.setAttribute('data-density','hard');d.innerHTML='<img src="pages/m/'+pad(i)+'.jpg" alt="Trang '+i+'">';book.appendChild(d);} }
     pf=new St.PageFlip(book,{
       width:s.w,height:s.h,size:'fixed',
@@ -161,7 +183,19 @@ body{background:radial-gradient(120% 90% at 50% 35%,var(--bg1) 0%,var(--bg2) 70%
     ['next','bNext'].forEach(function(id){document.getElementById(id).disabled=atEnd});
     // centre the closed covers like a real book lying on the table
     var w=fit().w;
-    wrap.style.transform = portrait()?'none': (s[0]===1 && s.length===1 ? 'translateX(-'+(w/2)+'px)' : (s[0]===N && s.length===1 ? 'translateX('+(w/2)+'px)' : 'none'));
+    var tx = portrait()?0: (s[0]===1 && s.length===1 ? -w/2 : (s[0]===N && s.length===1 ? w/2 : 0));
+    wrap.style.transform = 'perspective('+(portrait()?900:1800)+'px) rotateX('+(portrait()?14:7)+'deg) translateX('+tx+'px)';
+    // physical page stacks: thickness follows how many leaves lie on each side
+    var P=portrait(), T=P?9:13, lo, hi, left, right;
+    if(P){ lo=0; hi=w; left=s[0]-1; right=N-s[0]; }
+    else { var hasL = !(s.length===1 && s[0]===1), hasR = !(s.length===1 && s[0]===N);
+      lo = hasL?0:w; hi = hasR?2*w:w; left = s[0]-1; right = N-s[s.length-1]; }
+    var tl = left>0?Math.max(2,Math.round(T*left/N)):0, tr = right>0?Math.max(2,Math.round(T*right/N)):0;
+    var eL=document.getElementById('edgeL'), eR=document.getElementById('edgeR'), g=document.getElementById('ground');
+    eL.style.width=tl+'px'; eL.style.left=(lo-tl)+'px';
+    eR.style.width=tr+'px'; eR.style.left=hi+'px';
+    var eB=document.getElementById('edgeB'); eB.style.left=(lo-tl)+'px'; eB.style.width=(hi-lo+tl+tr)+'px';
+    g.style.left=(lo-tl)+'px'; g.style.right=((P?w:2*w)-hi-tr)+'px';
     try{history.replaceState(null,'','#p'+s[0]);}catch(e){}
   }
 
