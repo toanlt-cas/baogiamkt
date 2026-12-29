@@ -204,26 +204,23 @@ nav button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 
 <!-- KẾ HOẠCH TỪ KHÓA -->
 <style>
-.kt{display:flex;gap:8px;flex-wrap:wrap}.kt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;padding:9px 16px;font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.kt{display:flex;gap:8px;flex-wrap:wrap}.kt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;padding:8px 14px;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
 .kt button small{font-weight:500;color:var(--mute);font-size:12px}
 .kt button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.kt button[aria-pressed=true] small{color:#c9d6ef}
-.kwl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:6px 18px;align-content:start}@media(max-width:900px){.kwl{grid-template-columns:1fr;grid-auto-flow:row}.kr.h.h2{display:none}}
-.kr{display:grid;grid-template-columns:minmax(0,1.9fr) 64px minmax(150px,1.5fr) 50px;gap:10px;align-items:center;padding:7px 12px;border-radius:12px;background:var(--soft);font-size:14px}
-.kr.h{background:transparent;font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 12px}
-.kr .v{text-align:right;font-weight:700}
-.mv{display:flex;align-items:center;gap:8px}.mv .p{padding:3px 10px;border-radius:20px;font-weight:700;font-size:13px;white-space:nowrap}
-.mv .now{background:var(--line);color:var(--ink)}.mv .now.no{background:#ffe9e3;color:#c2401f}.mv .to{background:var(--hot);color:#fff}.mv .to.keep{background:#1f9d55}
-.kr .m{font-size:13px;color:var(--mute);text-align:center}
-.ksum{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){.kr{grid-template-columns:minmax(0,1fr) 64px;row-gap:6px}.kr .mv{grid-column:1/2}.kr .m{text-align:right}.kr.h span:nth-child(3),.kr.h span:nth-child(4){display:none}}
+.kt button.keep[aria-pressed=true]{background:#1f9d55;border-color:#1f9d55}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:5px;align-content:start}.kgrid.chipv{display:flex;flex-wrap:wrap;gap:5px}.kc{background:#e7f6ee;color:#145c36;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600}
+.kp1{background:var(--soft);border-radius:10px;padding:5px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kp1 b{font-size:13px;line-height:1.25}.kp1 span{font-size:12px;color:var(--mute)}.kp1 span em{font-style:normal;font-weight:700;color:var(--hot)}.kp1 span em.g{color:#1f9d55}
+.kban{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff4f0;border:1px solid #ffd2c6;border-radius:14px;padding:8px 14px}
+.kban .n{font-size:28px;font-weight:800;color:var(--hot);line-height:1}.kban p{font-size:14px;color:#5a2a1e}
 </style>
 <section class="s" aria-label="Kế hoạch từ khóa">
  <div class="in">
-  <div class="hd"><span class="tag">3 · Kế hoạch từ khóa</span><h2>22 từ khóa, chia 3 cụm theo lộ trình</h2></div>
+  <div class="hd"><span class="tag">3 · Kế hoạch từ khóa</span><h2>67 từ khóa cam kết, chia 4 nhóm</h2></div>
+  <div class="kban"><span class="n">≥ 14/67</span><p><b>Cam kết sau 6 tháng: ≥ 20% bộ từ khóa vào top 10</b>, bất kỳ từ nào. Chỉ tính từ đang ngoài top 10; 55 từ đang top 10 CAS giữ riêng. Số liệu 03/11/2026.</p></div>
   <div class="kt" id="kt"></div>
-  <div class="kwl" id="kwl"></div>
-  <p class="small">Lượt tìm, thứ hạng tại 03/11/2026. Mục tiêu từng từ khóa là kỳ vọng; cam kết hợp đồng là traffic và số từ khóa top 10 tăng ≥ 30%. Chi tiết ở tab Kế hoạch từ khóa trong file báo giá.</p>
- </div>
+  <div class="kgrid" id="kwl"></div>
+   </div>
 </section>
 
 <!-- 6 DEMO trang sản phẩm -->
@@ -292,7 +289,7 @@ nav button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
    <div class="qs" id="qs"></div>
    <div class="chat"><div class="u" id="cq"></div><div class="a"><span class="av"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><div id="ca"></div></div></div>
   </div>
-  <p class="small">Kỳ vọng 3–5 câu hỏi sau 6 tháng, 8–10 câu sau 12 tháng. Không cam kết.</p>
+  <p class="small">Không cam kết thứ hạng trên AI. CAS cam kết đủ đầu việc (FAQ, schema, trang năng lực) và báo cáo kiểm tra hằng tháng · kỳ vọng 3–5 câu hỏi sau 6 tháng, 8–10 câu sau 12 tháng.</p>
  </div>
 </section>
 
@@ -351,16 +348,16 @@ nav button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 </section>
 
 <!-- 11 Cam kết -->
-<style>.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+<style>.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin-top:12px}.dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);display:block}.dots i.on{background:var(--hot)}.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
 .vb{display:flex;align-items:flex-end;gap:18px;height:200px;padding-top:10px}.vb div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .vb i{width:100%;max-width:110px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.25);display:block}.vb .g i{background:var(--hot)}.vb b{font-size:22px}.vb span{font-size:13px;color:#c9d6ef}
 @media(max-width:700px){.kp{grid-template-columns:1fr}.vb{height:150px}}</style>
 <section class="s dark" aria-label="Cam kết">
  <div class="in">
-  <div class="hd"><span class="tag">6 · Cam kết sau 6 tháng</span><h2>Hai con số CAS cam kết</h2></div>
+  <div class="hd"><span class="tag">6 · Cam kết sau 6 tháng</span><h2>Hai cam kết sau 6 tháng</h2></div>
   <div class="kp">
    <div class="card"><h3>Traffic tự nhiên</h3><div class="vb"><div><b>100</b><i style="height:62%"></i><span>6 tháng trước</span></div><div class="g"><b>≥ 130</b><i style="height:81%"></i><span>6 tháng đầu HĐ</span></div></div><p class="small">Chỉ số tương đối, đo bằng Search Console</p></div>
-   <div class="card"><h3>Từ khóa top 10</h3><div class="vb"><div><b>79</b><i style="height:60%"></i><span>Hiện tại</span></div><div class="g"><b>≥ 103</b><i style="height:78%"></i><span>Sau 6 tháng</span></div></div><p class="small">Tăng ít nhất 30%</p></div>
+   <div class="card"><h3>Từ khóa cam kết vào top 10</h3><div class="dots" id="kdots"></div><p style="margin-top:8px"><b style="font-size:22px">≥ 14/67</b> <span class="small">· 20% bộ từ khóa, bất kỳ từ nào</span></p></div>
   </div>
   <div class="chips"><span class="chip">60 bài / 6 tháng</span><span class="chip">12 backlink / 6 tháng</span><span class="chip">Kỳ vọng: “bồn lắp ghép inox” top 3</span></div>
  </div>
@@ -472,20 +469,16 @@ const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 $('inc').innerHTML=['10 bài/tháng','2 backlink/tháng','Tối ưu kỹ thuật','FAQ, schema','Báo cáo tháng','Đánh giá tháng 6'].map(x=>`<span>${ic('M5 12l5 5L20 7')}${x}</span>`).join('');
 $('pay').innerHTML=['T1–3','T4–6','T7–9','T10–12'].map((m,i)=>`<div><b>${i+1}</b><strong>12.636.000</strong><span class="small">${m}</span></div>`).join('');
 
-const KW={
- 'Lõi':{sub:'bồn lắp ghép inox · tháng 1–6',rows:[['bồn lắp ghép inox',110,'#4','Top 3','T1–3'],['bể lắp ghép',110,'#10','Top 5','T2–4'],['bồn nước lắp ghép inox',30,'#8','Top 3','T1–3'],['bồn nước lắp ghép',70,'#1','Giữ #1','T1'],['bồn nước lắp ghép composite',90,'#1','Giữ #1','T4'],['bồn inox 10000 lít',110,'',  'Top 10','T1–2'],['bồn inox công nghiệp',90,'#21','Top 10','T3–5'],['gia công bồn inox công nghiệp',170,'#14','Top 10','T2–3'],['gia công bồn inox',170,'#16','Top 10','T2–3'],['bồn inox lắp ghép 20–200 m³',null,'','Top 5','T1–3'],['giá bồn inox lắp ghép',null,'','Top 10','T4'],['bồn PCCC lắp ghép',null,'','Top 10','T3']]},
- 'Mở rộng':{sub:'bể ngầm inox · tháng 7–12',rows:[['bể nước ngầm inox',1000,'','Top 20','T7–9'],['bể ngầm inox',480,'','Top 20','T7–9'],['bể inox ngầm',320,'','Top 20','T7–9'],['bể inox',210,'','Top 20','T8–10'],['bể nước ngầm',390,'#16','Top 10','T7–8'],['bể nước',720,'#17','Top 10','T8–10']]},
- 'Giữ vững':{sub:'từ khóa đang mạnh · cả năm',rows:[['bồn chứa xăng dầu',5400,'#3','Giữ top 3','T11'],['bồn chứa dầu',4400,'#1','Giữ #1','T11'],['thau rửa bể nước',1000,'#4','Top 3','T8'],['bồn khuấy công nghiệp',90,'#11','Top 10','T10']]}};
+const KW={"Bồn lắp ghép, bồn lớn": [["téc nước inox", 480, null, 6], ["bồn chứa", 390, null, 44], ["bồn inox 10000 lít", 110, null, 12], ["bồn frp", 50, null, 16], ["bồn chứa nước lớn", 40, null, 7], ["bồn nước inox nằm ngang", 40, null, 8], ["bồn chứa nước 10000l", 30, null, 2], ["bồn nước 10 khối", 30, null, 36], ["bể chứa nước inox", 30, null, 3], ["téc nước vuông inox", 30, 27, 1], ["bồn inox vuông", 30, 23, 13], ["bồn inox đứng", 30, null, 18], ["bồn inox ngang", 30, null, 35], ["tank nước", 30, 27, 10], ["bồn nước inox 316", 30, null, 3], ["cấu tạo bồn nước inox", 30, 12, 16], ["bồn chứa nước inox loại nào tốt", 30, null, 7], ["mua bồn nước inox loại nào tốt", 30, 59, 8], ["giá bồn inox lắp ghép", null, null, null], ["bồn inox lắp ghép 50m3", null, null, null], ["bồn inox lắp ghép 100m3", null, null, null], ["bồn inox lắp ghép 200m3", null, null, null]], "Thiết bị công nghiệp": [["silo là gì", 1000, 56, null], ["bể lắng", 210, 12, null], ["bể xử lý nước thải", 210, 30, null], ["gia công bồn inox công nghiệp", 170, 14, null], ["gia công bồn inox", 170, 16, null], ["kho silo", 170, 15, null], ["bể lắng đứng", 140, 13, null], ["bể điều hòa", 140, 46, null], ["bồn lọc áp lực", 110, 43, 10], ["silo xi măng", 110, 12, 1], ["bồn inox công nghiệp", 90, 21, 6], ["bồn khuấy công nghiệp", 90, 11, null], ["bồn hóa chất", 90, 77, null], ["kho silo là gì", 50, 20, null], ["bồn khuấy hóa chất", 30, 18, null], ["bồn lọc inox", 30, null, 17], ["bồn chứa axit h2so4", 30, 16, null], ["bồn chứa axit hcl", 30, 37, null], ["tank inox", 30, 29, 73], ["tank chứa", 30, 17, null], ["foam tank", 30, 43, null], ["cấu tạo silo xi măng", 30, 20, 23], ["bản vẽ silo xi măng", 30, 48, 52], ["tính toán bồn lọc áp lực", 30, 40, 61], ["báo giá bồn lọc áp lực", 30, 80, null]], "Bể ngầm, PCCC": [["bể nước ngầm inox", 1000, null, 13], ["bể nước", 720, 17, 20], ["bể ngầm inox", 480, null, 20], ["bể nước ngầm", 390, 16, 14], ["bể inox ngầm", 320, null, 16], ["bể inox", 210, null, 18], ["bể ngầm", 140, 35, null], ["bể nước inox ngầm", 110, null, 13], ["vệ sinh bể nước", 90, null, 21], ["kích thước bể nước ngầm", 30, 16, null], ["báo giá bể ngầm inox", 30, null, 34], ["quy định về bể nước chữa cháy", 30, null, 28], ["bể nước ngầm bê tông", 30, 14, 57], ["bể nước ngầm bị thấm", 30, 46, null], ["biện pháp thi công bể nước ngầm", 30, null, 19], ["bồn PCCC lắp ghép", null, null, null], ["bồn nước PCCC inox", null, null, null]], "Xăng dầu, gas": [["bồn chứa lpg là gì", 40, 12, null], ["bồn xăng dầu 25m3", 30, 11, 21], ["bồn gas", 30, 68, null]], "Đang top 10 · giữ": [["bồn lắp ghép inox", 110, 4, 1], ["bể lắp ghép", 110, 10, 1], ["bồn nước lắp ghép composite", 90, 1, 16], ["bồn bảo ôn", 90, 1, null], ["bồn nước lắp ghép", 70, 1, 1], ["bồn nước lắp ghép inox", 30, 8, 1], ["bồn nước inox 20m3", 30, 2, 23], ["bồn nước 20m3", 30, 1, null], ["bể inox 10m3", 30, 2, 32], ["bể chứa nước composite", 30, 5, null], ["bồn nước inox bảo ôn", 30, 2, 5], ["bồn bảo ôn inox", 30, 2, 6], ["giá bồn bảo ôn", 30, 9, 8], ["bồn nước giữ nhiệt", 30, 1, 57], ["bồn chứa nước xi măng", 30, 5, 3], ["bồn khuấy", 260, 5, null], ["bồn khuấy gia nhiệt", 170, 8, null], ["bồn công nghiệp", 70, 1, 5], ["bồn chứa công nghiệp", 50, 5, null], ["bồn sắt công nghiệp", 30, 5, null], ["bồn khuấy trộn hóa chất", 30, 3, null], ["bồn phối trộn", 30, 9, null], ["bồn áp lực inox", 30, 6, 1], ["giá bồn lọc áp lực", 30, 9, 5], ["bể chứa hóa chất", 30, 1, null], ["bồn làm lạnh sữa", 30, 8, null], ["silo chứa bột", 30, 5, 94], ["bể nước phòng cháy chữa cháy", 40, 4, 36], ["bồn nước chôn dưới đất", 30, 1, null], ["quy trình thi công bể nước ngầm", 30, 3, 14], ["bể nước chữa cháy", 30, 3, 37], ["quy định về bể nước pccc", 30, 1, 18], ["nên xây bể hay mua bồn chứa nước", 30, 8, 54], ["bồn chứa xăng dầu", 5400, 3, null], ["bồn chứa dầu", 4400, 1, 32], ["bồn dầu", 110, 1, 9], ["bồn chứa dầu 1m3", 40, 4, 11], ["bồn xăng dầu", 30, 6, 15], ["bồn xăng", 30, 1, null], ["téc chứa xăng dầu", 30, 1, 35], ["bồn chứa xăng dầu 25m3", 30, 5, 11], ["bồn dầu 10m3", 30, 4, 14], ["giá bồn chứa xăng dầu 10m3", 30, 7, 27], ["thể tích bồn chứa xăng dầu", 30, 6, 48], ["kiểm định bồn chứa xăng dầu", 30, 3, 21], ["bản vẽ bể chứa xăng dầu", 30, 1, 40], ["thau rửa bể nước", 1000, 4, null], ["thau bể nước", 390, 4, null], ["công ty bồn bể công nghiệp việt nam", 390, 4, null], ["thau rửa bể nước ngầm", 260, 1, null], ["vệ sinh bể nước ngầm", 260, 4, 27], ["thau rửa bể", 90, 4, null], ["rửa bể nước ngầm", 40, 3, null], ["thau bể", 40, 1, null], ["công ty tnhh bồn bể công nghiệp việt nam", 30, 7, null]]};
 const fmtN=v=>v==null?'—':v.toLocaleString('vi-VN');
-const tot=k=>KW[k].rows.reduce((a,r)=>a+(r[1]||0),0);
-$('kt').innerHTML=Object.keys(KW).map((k,i)=>`<button type="button" aria-pressed="${i===0}" data-k="${k}">${k} <small>${KW[k].rows.length} từ · ${fmtN(tot(k))} lượt/tháng</small></button>`).join('');
+const keys=Object.keys(KW);
+$('kt').innerHTML=keys.map((k,i)=>`<button type="button" class="${k.startsWith('Đang')?'keep':''}" aria-pressed="${i===0}" data-k="${k}">${k} <small>${KW[k].length} từ</small></button>`).join('');
 const showK=k=>{[...$('kt').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- const H=c=>`<div class="kr h ${c}"><span>Từ khóa · ${KW[k].sub}</span><span class="v">Lượt tìm</span><span>Hiện tại → mục tiêu</span><span class="m">Làm</span></div>`;
- const R=KW[k].rows,hf=Math.ceil(R.length/2);
- const rw=([n,v,r,t,m])=>`<div class="kr"><span>${n}</span><span class="v">${fmtN(v)}</span><span class="mv"><span class="p now ${r?'':'no'}">${r||'Chưa có'}</span>→<span class="p to ${t.startsWith('Giữ')?'keep':''}">${t}</span></span><span class="m">${m}</span></div>`;
- $('kwl').style.gridTemplateRows=matchMedia('(max-width:900px)').matches?'':`repeat(${hf+1},auto)`;
- $('kwl').innerHTML=H('')+R.slice(0,hf).map(rw).join('')+H('h2')+R.slice(hf).map(rw).join('')};
-$('kt').onclick=e=>{const b=e.target.closest('button');if(b)showK(b.dataset.k)};showK('Lõi');
+const keep=k.startsWith('Đang');$('kwl').className='kgrid'+(keep?' chipv':'');
+ if(keep){$('kwl').innerHTML=KW[k].map(([n,v,s])=>`<span class="kc">${n} · #${s}</span>`).join('');return}
+ $('kwl').innerHTML=KW[k].map(([n,v,s,c])=>`<div class="kp1"><b>${n}</b><span>${v==null?'Đo khi triển khai':fmtN(v)+' lượt'} · STV <em class="${s&&s<=10?'g':''}">${s?'#'+s:(v==null?'—':'Chưa có')}</em>${c?' · đối thủ #'+c:''}</span></div>`).join('')};
+$('kt').onclick=e=>{const b=e.target.closest('button');if(b)showK(b.dataset.k)};showK(keys[0]);
+$('kdots').innerHTML=Array.from({length:67},(_,i)=>`<i class="${i<14?'on':''}"></i>`).join('');
 // điều hướng
 const deck=$('deck'),S=[...deck.children].filter(e=>e.tagName==='SECTION');
 $('dots').innerHTML=S.map((_,i)=>`<b data-i="${i}" title="Slide ${i+1}"></b>`).join('');
